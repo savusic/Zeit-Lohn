@@ -2,327 +2,363 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arbeitszeit & Lohn Rechner</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
       --primary: #2563eb;
-      --primary-dark: #1d4ed8;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
       --success: #16a34a;
       --accent-bg: #eff6ff;
-      --weekend: #f8fafc;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
-      padding: 12px;
-      padding-bottom: 40px;
+      padding: 20px;
     }
 
     .container {
-      max-width: 720px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
-    header {
-      background: var(--card);
-      padding: 16px;
-      border-radius: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-      margin-bottom: 12px;
-    }
-
-    .header-top {
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 20px;
     }
 
     h1 {
-      font-size: 1.25rem;
+      font-size: 1.6rem;
       font-weight: 700;
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 6px;
+      background: var(--card);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .lang-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      background: var(--bg);
       color: var(--text);
+    }
+
+    .lang-btn.active {
+      background: var(--accent-bg);
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+
+    .controls-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
 
     .month-nav {
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 12px;
+      gap: 12px;
     }
 
     .month-nav button {
-      background: var(--card);
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      width: 34px;
-      height: 34px;
-      font-size: 1.1rem;
-      font-weight: bold;
+      width: 36px;
+      height: 36px;
+      font-size: 1.2rem;
       cursor: pointer;
       color: var(--text);
     }
 
-    .month-nav span {
+    .month-nav button:hover {
+      background: #e2e8f0;
+    }
+
+    .month-label {
+      font-size: 1.15rem;
       font-weight: 600;
-      min-width: 135px;
+      min-width: 150px;
       text-align: center;
-      font-size: 0.95rem;
     }
 
     .wage-box {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      background: var(--accent-bg);
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid #bfdbfe;
-      gap: 10px;
+      gap: 8px;
     }
 
     .wage-box label {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--primary-dark);
+      font-weight: 500;
+      color: var(--muted);
     }
 
-    .wage-input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .wage-input-wrap input {
-      width: 90px;
-      padding: 6px 10px;
-      border: 1px solid #93c5fd;
+    .wage-box input {
+      width: 95px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 1rem;
-      font-weight: 700;
       text-align: right;
-      background: #fff;
     }
 
     .calendar-card {
       background: var(--card);
-      border-radius: 16px;
-      padding: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
 
-    .weekdays {
+    .weekdays, .days-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .weekdays div {
       text-align: center;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .days-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
+      font-size: 0.85rem;
+      padding-bottom: 8px;
     }
 
     .day-cell {
-      min-height: 68px;
+      min-height: 74px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 5px;
+      padding: 8px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.1s, border-color 0.15s;
+      transition: all 0.15s ease;
       background: #fff;
-      position: relative;
     }
 
-    .day-cell:active {
-      transform: scale(0.97);
+    .day-cell:hover {
+      border-color: var(--primary);
+      background: #f8fafc;
     }
 
     .day-cell.empty {
-      background: transparent;
       border: none;
+      background: transparent;
       cursor: default;
     }
 
-    .day-cell.weekend {
-      background: var(--weekend);
+    .day-cell.has-entry {
+      background: var(--accent-bg);
+      border-color: #93c5fd;
     }
 
     .day-cell.today {
-      border: 2px solid var(--primary);
-    }
-
-    .day-cell.has-entry {
-      background: #eff6ff;
-      border-color: #60a5fa;
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
     }
 
     .day-num {
-      font-size: 0.85rem;
       font-weight: 700;
-      color: var(--text);
+      font-size: 0.95rem;
     }
 
     .day-hours {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      background: #dbeafe;
-      padding: 2px 4px;
-      border-radius: 5px;
-      text-align: center;
-      margin-top: 2px;
-    }
-
-    .day-times {
-      font-size: 0.62rem;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.1;
-      margin-top: 2px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
     }
 
     .summary-card {
       background: var(--card);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
 
-    .summary-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+    .summary-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
     }
 
-    .summary-grid {
+    .stats-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .stat-box {
       background: var(--bg);
-      padding: 12px 10px;
-      border-radius: 12px;
-      text-align: center;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
     }
 
     .stat-label {
-      font-size: 0.75rem;
+      font-size: 0.85rem;
       color: var(--muted);
       margin-bottom: 4px;
     }
 
     .stat-value {
-      font-size: 1.15rem;
-      font-weight: 800;
+      font-size: 1.35rem;
+      font-weight: 700;
       color: var(--text);
     }
 
-    .stat-value.money {
-      color: var(--success);
-    }
-
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 12px;
     }
 
     .btn {
-      padding: 13px 16px;
-      border: none;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--bg);
     }
 
     .btn-primary {
       background: var(--primary);
       color: #fff;
+      border-color: var(--primary);
     }
 
-    .btn-secondary {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
+    .btn-primary:hover {
+      background: var(--primary-hover);
     }
 
     .btn-danger {
-      background: #fee2e2;
-      color: #b91c1c;
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
     }
 
+    .btn-danger:hover {
+      background: var(--danger-hover);
+    }
+
+    .table-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    tr.clickable-row {
+      cursor: pointer;
+    }
+
+    tr.clickable-row:hover {
+      background: var(--bg);
+    }
+
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.45);
       display: none;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
-      z-index: 100;
+      padding: 16px;
+      z-index: 50;
     }
 
     .modal-backdrop.open {
       display: flex;
     }
 
-    @media (min-width: 600px) {
-      .modal-backdrop {
-        align-items: center;
-      }
-    }
-
     .modal {
       background: var(--card);
+      border-radius: 14px;
       width: 100%;
-      max-width: 440px;
-      border-radius: 20px 20px 0 0;
+      max-width: 420px;
       padding: 20px;
-      box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
-    }
-
-    @media (min-width: 600px) {
-      .modal {
-        border-radius: 20px;
-      }
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
     }
 
     .modal-header {
@@ -333,428 +369,585 @@
     }
 
     .modal-header h2 {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
     }
 
     .close-btn {
-      background: var(--bg);
+      background: none;
       border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 1.1rem;
+      font-size: 1.25rem;
       cursor: pointer;
+      color: var(--muted);
     }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
+    .form-group {
+      margin-bottom: 12px;
     }
 
     .form-group label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.88rem;
       font-weight: 600;
+      margin-bottom: 4px;
       color: var(--muted);
-      margin-bottom: 5px;
     }
 
     .form-group input {
       width: 100%;
-      padding: 10px 8px;
+      padding: 9px 12px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       font-size: 1rem;
-      font-weight: 600;
-      text-align: center;
-      background: var(--bg);
-    }
-
-    .note-group {
-      margin-bottom: 16px;
-    }
-
-    .note-group label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .note-group input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      background: var(--bg);
     }
 
     .live-preview {
-      background: var(--accent-bg);
-      padding: 10px 14px;
-      border-radius: 10px;
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 8px;
+      margin: 14px 0;
+      font-size: 0.95rem;
       display: flex;
       justify-content: space-between;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 16px;
     }
 
     .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 10px;
-    }
-
-    .print-only-table {
-      display: none;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
     }
 
     @media print {
+      .lang-switcher, .month-nav button, .actions-bar, .calendar-card, .modal-backdrop {
+        display: none !important;
+      }
       body {
         background: #fff;
         padding: 0;
       }
-      .no-print, .calendar-card, .actions, .modal-backdrop {
-        display: none !important;
-      }
-      header, .summary-card {
+      .controls-card, .summary-card, .table-card {
         box-shadow: none;
         border: 1px solid #ccc;
-      }
-      .print-only-table {
-        display: table;
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 16px;
-        font-size: 0.85rem;
-      }
-      .print-only-table th, .print-only-table td {
-        border: 1px solid #cbd5e1;
-        padding: 6px 8px;
-        text-align: left;
-      }
-      .print-only-table th {
-        background: #f1f5f9;
       }
     }
   </style>
 </head>
 <body>
-
-<div class="container">
-  <header>
-    <div class="header-top">
-      <h1>⏱️ Arbeitszeit & Lohn</h1>
-      <div class="month-nav">
-        <button id="prevMonth" class="no-print" aria-label="Vorheriger Monat">‹</button>
-        <span id="monthLabel">Monat Jahr</span>
-        <button id="nextMonth" class="no-print" aria-label="Nächster Monat">›</button>
+  <div class="container">
+    <div class="top-bar">
+      <h1 data-i18n="appTitle">⏱ Arbeitszeit & Lohn</h1>
+      <div class="lang-switcher" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn active" data-lang="de" onclick="setLanguage('de')">🇩🇪 DE</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇬🇧 EN</button>
+        <button type="button" class="lang-btn" data-lang="es" onclick="setLanguage('es')">🇪🇸 ES</button>
       </div>
     </div>
 
-    <div class="wage-box">
-      <label for="hourlyWage">Stundenlohn (€ / Std.):</label>
-      <div class="wage-input-wrap">
-        <input type="number" id="hourlyWage" step="0.01" min="0" placeholder="0.00" />
+    <div class="controls-card">
+      <div class="month-nav">
+        <button type="button" id="prevMonthBtn" aria-label="Previous month">‹</button>
+        <div class="month-label" id="monthYearLabel">Monat Jahr</div>
+        <button type="button" id="nextMonthBtn" aria-label="Next month">›</button>
+      </div>
+
+      <div class="wage-box">
+        <label for="hourlyWageInput" data-i18n="hourlyWageLabel">Stundenlohn (€ / Std.):</label>
+        <input type="number" id="hourlyWageInput" step="0.01" min="0" placeholder="0.00" />
         <span>€</span>
       </div>
     </div>
-  </header>
 
-  <div class="calendar-card">
-    <div class="weekdays">
-      <div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div>
-    </div>
-    <div class="days-grid" id="daysGrid"></div>
-  </div>
-
-  <div class="summary-card">
-    <div class="summary-title">Monatsübersicht</div>
-    <div class="summary-grid">
-      <div class="stat-box">
-        <div class="stat-label">Arbeitstage</div>
-        <div class="stat-value" id="totalDays">0</div>
+    <div class="calendar-card">
+      <div class="weekdays" id="weekdaysRow">
+        <div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-label">Gesamtstunden</div>
-        <div class="stat-value" id="totalHours">00:00 Std.</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Verdienst</div>
-        <div class="stat-value money" id="totalEarnings">0,00 €</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="actions no-print">
-    <button class="btn btn-primary" onclick="window.print()">🖨️ Drucken / PDF</button>
-    <button class="btn btn-secondary" onclick="exportBackup()">💾 Backup sichern</button>
-  </div>
-  
-
-  <table class="print-only-table">
-    <thead>
-      <tr>
-        <th>Datum</th>
-        <th>Kommen</th>
-        <th>Gehen</th>
-        <th>Pause</th>
-        <th>Arbeitszeit</th>
-        <th>Notiz</th>
-      </tr>
-    </thead>
-    <tbody id="printTableBody"></tbody>
-  </table>
-</div>
-
-<div class="modal-backdrop" id="entryModal">
-  <div class="modal">
-    <div class="modal-header">
-      <h2 id="modalDateTitle">Datum</h2>
-      <button class="close-btn" onclick="closeModal()">✕</button>
+      <div class="days-grid" id="daysGrid"></div>
     </div>
 
-    <div class="form-row">
+    <div class="summary-card">
+      <h2 data-i18n="monthlySummary">Monatsübersicht</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label" data-i18n="workDays">Arbeitstage</div>
+          <div class="stat-value" id="totalDaysVal">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" data-i18n="totalHours">Gesamtstunden</div>
+          <div class="stat-value" id="totalHoursVal">00:00 Std.</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" data-i18n="earnings">Verdienst</div>
+          <div class="stat-value" id="totalEarningsVal">0,00 €</div>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <button type="button" class="btn" onclick="window.print()" data-i18n="printBtn">🖨 Drucken / PDF</button>
+        <button type="button" class="btn" onclick="exportBackup()" data-i18n="backupBtn">💾 Backup sichern</button>
+        <button type="button" class="btn" onclick="triggerRestore()" data-i18n="restoreBtn">📂 Backup wiederherstellen</button>
+        <input type="file" id="restoreFileInput" accept=".json,application/json" style="display: none;" onchange="importBackup(event)" />
+      </div>
+    </div>
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="colDate">Datum</th>
+            <th data-i18n="colStart">Kommen</th>
+            <th data-i18n="colEnd">Gehen</th>
+            <th data-i18n="colBreak">Pause</th>
+            <th data-i18n="colWorkTime">Arbeitszeit</th>
+            <th data-i18n="colNote">Notiz</th>
+          </tr>
+        </thead>
+        <tbody id="entriesTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="entryModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalDateTitle">Datum</h2>
+        <button type="button" class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+
       <div class="form-group">
-        <label for="startTime">Kommen</label>
-        <input type="time" id="startTime" value="08:00" />
+        <label for="startTimeInput" data-i18n="colStart">Kommen</label>
+        <input type="time" id="startTimeInput" value="08:00" />
       </div>
+
       <div class="form-group">
-        <label for="endTime">Gehen</label>
-        <input type="time" id="endTime" value="16:30" />
+        <label for="endTimeInput" data-i18n="colEnd">Gehen</label>
+        <input type="time" id="endTimeInput" value="16:30" />
       </div>
+
       <div class="form-group">
-        <label for="breakTime">Pause</label>
-        <input type="time" id="breakTime" value="00:00" />
+        <label for="breakTimeInput" data-i18n="colBreak">Pause</label>
+        <input type="time" id="breakTimeInput" value="00:00" />
       </div>
-    </div>
 
-    <div class="note-group">
-      <label for="dayNote">Notiz (optional)</label>
-      <input type="text" id="dayNote" placeholder="z. B. Frühschicht, Homeoffice..." />
-    </div>
+      <div class="form-group">
+        <label for="noteInput" data-i18n="noteOptional">Notiz (optional)</label>
+        <input type="text" id="noteInput" />
+      </div>
 
-    <div class="live-preview">
-      <span>Tageszeit: <strong id="previewDuration">00:00 Std.</strong></span>
-      <span>Verdienst: <strong id="previewPay">0,00 €</strong></span>
-    </div>
+      <div class="live-preview">
+        <span><span data-i18n="dailyTime">Tageszeit:</span> <strong id="modalDailyHours">00:00 Std.</strong></span>
+        <span><span data-i18n="earningsLabel">Verdienst:</span> <strong id="modalDailyEarnings">0,00 €</strong></span>
+      </div>
 
-    <div class="modal-actions">
-      <button class="btn btn-danger" id="deleteEntryBtn" onclick="deleteEntry()">Löschen</button>
-      <button class="btn btn-primary" onclick="saveEntry()">Speichern</button>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" id="deleteEntryBtn" onclick="deleteEntry()" data-i18n="deleteBtn">Löschen</button>
+        <button type="button" class="btn btn-primary" onclick="saveEntry()" data-i18n="saveBtn">Speichern</button>
+      </div>
     </div>
   </div>
-</div>
 
-<script>
-  const STORAGE_KEY = 'arbeitszeit_kalender_daten_v1';
-  const WAGE_KEY = 'arbeitszeit_stundenlohn_v1';
+  <script>
+    const translations = {
+      de: {
+        pageTitle: "Arbeitszeit & Lohn Rechner",
+        appTitle: "⏱ Arbeitszeit & Lohn",
+        hourlyWageLabel: "Stundenlohn (€ / Std.):",
+        weekdays: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
+        months: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
+        monthlySummary: "Monatsübersicht",
+        workDays: "Arbeitstage",
+        totalHours: "Gesamtstunden",
+        earnings: "Verdienst",
+        printBtn: "🖨 Drucken / PDF",
+        backupBtn: "💾 Backup sichern",
+        restoreBtn: "📂 Backup wiederherstellen",
+        colDate: "Datum",
+        colStart: "Kommen",
+        colEnd: "Gehen",
+        colBreak: "Pause",
+        colWorkTime: "Arbeitszeit",
+        colNote: "Notiz",
+        noteOptional: "Notiz (optional)",
+        dailyTime: "Tageszeit:",
+        earningsLabel: "Verdienst:",
+        deleteBtn: "Löschen",
+        saveBtn: "Speichern",
+        hrsUnit: "Std.",
+        noEntries: "Keine Einträge in diesem Monat.",
+        restoreSuccess: "Backup erfolgreich wiederhergestellt!",
+        restoreError: "Fehler: Ungültige JSON-Backup-Datei."
+      },
+      en: {
+        pageTitle: "Work Time & Wage Calculator",
+        appTitle: "⏱ Work Time & Wage",
+        hourlyWageLabel: "Hourly Wage (€ / hr):",
+        weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        monthlySummary: "Monthly Overview",
+        workDays: "Work Days",
+        totalHours: "Total Hours",
+        earnings: "Earnings",
+        printBtn: "🖨 Print / PDF",
+        backupBtn: "💾 Save Backup",
+        restoreBtn: "📂 Restore Backup",
+        colDate: "Date",
+        colStart: "Clock In",
+        colEnd: "Clock Out",
+        colBreak: "Break",
+        colWorkTime: "Work Time",
+        colNote: "Note",
+        noteOptional: "Note (optional)",
+        dailyTime: "Daily time:",
+        earningsLabel: "Earnings:",
+        deleteBtn: "Delete",
+        saveBtn: "Save",
+        hrsUnit: "hrs",
+        noEntries: "No entries for this month.",
+        restoreSuccess: "Backup restored successfully!",
+        restoreError: "Error: Invalid JSON backup file."
+      },
+      es: {
+        pageTitle: "Calculadora de Horas y Salario",
+        appTitle: "⏱ Horas de Trabajo y Salario",
+        hourlyWageLabel: "Tarifa por hora (€ / h):",
+        weekdays: ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
+        months: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
+        monthlySummary: "Resumen Mensual",
+        workDays: "Días trabajados",
+        totalHours: "Horas totales",
+        earnings: "Ganancias",
+        printBtn: "🖨 Imprimir / PDF",
+        backupBtn: "💾 Guardar copia",
+        restoreBtn: "📂 Restaurar copia",
+        colDate: "Fecha",
+        colStart: "Entrada",
+        colEnd: "Salida",
+        colBreak: "Pausa",
+        colWorkTime: "Tiempo trabajado",
+        colNote: "Nota",
+        noteOptional: "Nota (opcional)",
+        dailyTime: "Tiempo diario:",
+        earningsLabel: "Ganancias:",
+        deleteBtn: "Eliminar",
+        saveBtn: "Guardar",
+        hrsUnit: "h",
+        noEntries: "No hay registros en este mes.",
+        restoreSuccess: "¡Copia de seguridad restaurada con éxito!",
+        restoreError: "Error: Archivo de copia de seguridad JSON no válido."
+      }
+    };
 
-  let currentDate = new Date();
-  let selectedDateKey = null;
+    const STORAGE_KEY_ENTRIES = "worktime_entries_v1";
+    const STORAGE_KEY_WAGE = "worktime_hourly_wage_v1";
+    const STORAGE_KEY_LANG = "worktime_lang_v1";
 
-  let entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-  const wageInput = document.getElementById('hourlyWage');
-  wageInput.value = localStorage.getItem(WAGE_KEY) || '15.00';
+    let currentLang = localStorage.getItem(STORAGE_KEY_LANG) || "de";
+    let entries = JSON.parse(localStorage.getItem(STORAGE_KEY_ENTRIES) || "{}");
+    let hourlyWage = parseFloat(localStorage.getItem(STORAGE_KEY_WAGE)) || 0;
 
-  wageInput.addEventListener('input', () => {
-    localStorage.setItem(WAGE_KEY, wageInput.value);
-    renderCalendar();
-  });
+    let currentDate = new Date();
+    let currentYear = currentDate.getFullYear();
+    let currentMonth = currentDate.getMonth();
+    let selectedDateKey = null;
 
-  document.getElementById('prevMonth').addEventListener('click', () => {
-    currentDate.setMonth(currentDate.getMonth() - 1);
-    renderCalendar();
-  });
+    const hourlyWageInput = document.getElementById("hourlyWageInput");
+    hourlyWageInput.value = hourlyWage > 0 ? hourlyWage.toFixed(2) : "";
 
-  document.getElementById('nextMonth').addEventListener('click', () => {
-    currentDate.setMonth(currentDate.getMonth() + 1);
-    renderCalendar();
-  });
+    hourlyWageInput.addEventListener("input", () => {
+      hourlyWage = parseFloat(hourlyWageInput.value) || 0;
+      localStorage.setItem(STORAGE_KEY_WAGE, hourlyWage.toString());
+      renderAll();
+      updateModalPreview();
+    });
 
-  ['startTime', 'endTime', 'breakTime'].forEach(id => {
-    document.getElementById(id).addEventListener('input', updateModalPreview);
-  });
+    document.getElementById("prevMonthBtn").addEventListener("click", () => {
+      currentMonth--;
+      if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+      }
+      renderAll();
+    });
 
-  function timeToMinutes(t) {
-    if (!t || !t.includes(':')) return 0;
-    const [h, m] = t.split(':').map(Number);
-    return h * 60 + m;
-  }
+    document.getElementById("nextMonthBtn").addEventListener("click", () => {
+      currentMonth++;
+      if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+      }
+      renderAll();
+    });
 
-  function minutesToHHMM(mins) {
-    const sign = mins < 0 ? '-' : '';
-    const abs = Math.abs(Math.round(mins));
-    const h = Math.floor(abs / 60);
-    const m = abs % 60;
-    return `${sign}${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-  }
+    ["startTimeInput", "endTimeInput", "breakTimeInput"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateModalPreview);
+    });
 
-  function calculateNetMinutes(start, end, brk) {
-    if (!start || !end) return 0;
-    let s = timeToMinutes(start);
-    let e = timeToMinutes(end);
-    let b = timeToMinutes(brk || '00:00');
-    if (e < s) e += 24 * 60;
-    return Math.max(0, e - s - b);
-  }
+    function setLanguage(lang) {
+      if (!translations[lang]) return;
+      currentLang = lang;
+      localStorage.setItem(STORAGE_KEY_LANG, lang);
+      document.documentElement.lang = lang;
 
-  function formatEuro(amount) {
-    return amount.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
-  }
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
 
-  function renderCalendar() {
-    const year = currentDate.getFullYear();
-    const month = currentDate.getMonth();
+      const dict = translations[lang];
+      document.title = dict.pageTitle;
 
-    const monthNames = [
-      'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
-      'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'
-    ];
-    document.getElementById('monthLabel').textContent = `${monthNames[month]} ${year}`;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
 
-    const grid = document.getElementById('daysGrid');
-    grid.innerHTML = '';
+      const weekdaysRow = document.getElementById("weekdaysRow");
+      weekdaysRow.innerHTML = dict.weekdays.map(d => `<div>${d}</div>`).join("");
 
-    const firstDay = new Date(year, month, 1);
-    let startWeekday = (firstDay.getDay() + 6) % 7;
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-    const today = new Date();
-    const todayKey = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
-
-    for (let i = 0; i < startWeekday; i++) {
-      const empty = document.createElement('div');
-      empty.className = 'day-cell empty';
-      grid.appendChild(empty);
-    }
-
-    let totalMinutesMonth = 0;
-    let workedDaysCount = 0;
-    const printBody = document.getElementById('printTableBody');
-    printBody.innerHTML = '';
-
-    for (let day = 1; day <= daysInMonth; day++) {
-      const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-      const weekdayIndex = (startWeekday + day - 1) % 7;
-      const entry = entries[dateKey];
-
-      const cell = document.createElement('div');
-      cell.className = 'day-cell';
-      if (weekdayIndex >= 5) cell.classList.add('weekend');
-      if (dateKey === todayKey) cell.classList.add('today');
-
-      let html = `<div class="day-num">${day}</div>`;
-
-      if (entry && entry.start && entry.end) {
-        const netMins = calculateNetMinutes(entry.start, entry.end, entry.brk);
-        totalMinutesMonth += netMins;
-        workedDaysCount++;
-        cell.classList.add('has-entry');
-
-        html += `<div class="day-hours">${minutesToHHMM(netMins)}</div><div class="day-times">${entry.start}-${entry.end}</div>`;
-
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${String(day).padStart(2,'0')}.${String(month+1).padStart(2,'0')}.${year}</td>
-          <td>${entry.start}</td>
-          <td>${entry.end}</td>
-          <td>${entry.brk || '00:00'}</td>
-          <td><strong>${minutesToHHMM(netMins)} Std.</strong></td>
-          <td>${entry.note || ''}</td>
-        `;
-        printBody.appendChild(tr);
+      if (selectedDateKey) {
+        document.getElementById("modalDateTitle").textContent = formatDisplayDate(selectedDateKey);
       }
 
-      cell.innerHTML = html;
-      cell.addEventListener('click', () => openModal(dateKey, day, monthNames[month], year));
-      grid.appendChild(cell);
+      renderAll();
+      updateModalPreview();
     }
 
-    const wage = parseFloat(wageInput.value) || 0;
-    const totalEarnings = (totalMinutesMonth / 60) * wage;
-
-    document.getElementById('totalDays').textContent = workedDaysCount;
-    document.getElementById('totalHours').textContent = `${minutesToHHMM(totalMinutesMonth)} Std.`;
-    document.getElementById('totalEarnings').textContent = formatEuro(totalEarnings);
-  }
-
-  function openModal(dateKey, day, monthName, year) {
-    selectedDateKey = dateKey;
-    document.getElementById('modalDateTitle').textContent = `${day}. ${monthName} ${year}`;
-
-    const existing = entries[dateKey];
-    document.getElementById('startTime').value = existing?.start || '08:00';
-    document.getElementById('endTime').value = existing?.end || '16:30';
-    document.getElementById('breakTime').value = existing?.brk || '00:00';
-    document.getElementById('dayNote').value = existing?.note || '';
-
-    document.getElementById('deleteEntryBtn').style.display = existing ? 'block' : 'none';
-    updateModalPreview();
-    document.getElementById('entryModal').classList.add('open');
-  }
-
-  function closeModal() {
-    document.getElementById('entryModal').classList.remove('open');
-  }
-
-  function updateModalPreview() {
-    const s = document.getElementById('startTime').value;
-    const e = document.getElementById('endTime').value;
-    const b = document.getElementById('breakTime').value;
-    const mins = calculateNetMinutes(s, e, b);
-    const wage = parseFloat(wageInput.value) || 0;
-    const pay = (mins / 60) * wage;
-
-    document.getElementById('previewDuration').textContent = `${minutesToHHMM(mins)} Std.`;
-    document.getElementById('previewPay').textContent = formatEuro(pay);
-  }
-
-  function saveEntry() {
-    const start = document.getElementById('startTime').value;
-    const end = document.getElementById('endTime').value;
-    const brk = document.getElementById('breakTime').value || '00:00';
-    const note = document.getElementById('dayNote').value.trim();
-
-    if (!start || !end) {
-      alert('Bitte Kommen- und Gehen-Zeit eintragen.');
-      return;
+    function timeToMinutes(timeStr) {
+      if (!timeStr) return 0;
+      const [h, m] = timeStr.split(":").map(Number);
+      return (h || 0) * 60 + (m || 0);
     }
 
-    entries[selectedDateKey] = { start, end, brk, note };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-    closeModal();
-    renderCalendar();
-  }
+    function minutesToHHMM(totalMins) {
+      const safeMins = Math.max(0, Math.round(totalMins));
+      const h = Math.floor(safeMins / 60);
+      const m = safeMins % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+    }
 
-  function deleteEntry() {
-    if (selectedDateKey && entries[selectedDateKey]) {
+    function calculateNetMinutes(start, end, brk) {
+      let s = timeToMinutes(start);
+      let e = timeToMinutes(end);
+      let b = timeToMinutes(brk);
+      if (e < s) e += 24 * 60;
+      return Math.max(0, e - s - b);
+    }
+
+    function formatCurrency(amount) {
+      const locale = currentLang === "en" ? "en-GB" : currentLang === "es" ? "es-ES" : "de-DE";
+      return amount.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+    }
+
+    function formatDisplayDate(dateKey) {
+      const [y, m, d] = dateKey.split("-");
+      if (currentLang === "en") return `${y}-${m}-${d}`;
+      return `${d}.${m}.${y}`;
+    }
+
+    function renderAll() {
+      const dict = translations[currentLang];
+      document.getElementById("monthYearLabel").textContent = `${dict.months[currentMonth]} ${currentYear}`;
+
+      const daysGrid = document.getElementById("daysGrid");
+      daysGrid.innerHTML = "";
+
+      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+      const offset = (firstDay === 0 ? 6 : firstDay - 1);
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+      const today = new Date();
+      const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+
+      for (let i = 0; i < offset; i++) {
+        const empty = document.createElement("div");
+        empty.className = "day-cell empty";
+        daysGrid.appendChild(empty);
+      }
+
+      let monthDaysCount = 0;
+      let monthTotalMinutes = 0;
+      const monthRows = [];
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateKey = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const entry = entries[dateKey];
+
+        const cell = document.createElement("div");
+        cell.className = "day-cell";
+        if (dateKey === todayKey) cell.classList.add("today");
+
+        const numEl = document.createElement("div");
+        numEl.className = "day-num";
+        numEl.textContent = day;
+        cell.appendChild(numEl);
+
+        if (entry) {
+          cell.classList.add("has-entry");
+          const netMins = calculateNetMinutes(entry.start, entry.end, entry.pause);
+          monthDaysCount++;
+          monthTotalMinutes += netMins;
+
+          const hrsEl = document.createElement("div");
+          hrsEl.className = "day-hours";
+          hrsEl.textContent = `${minutesToHHMM(netMins)} ${dict.hrsUnit}`;
+          cell.appendChild(hrsEl);
+
+          monthRows.push({ dateKey, entry, netMins });
+        }
+
+        cell.addEventListener("click", () => openModal(dateKey));
+        daysGrid.appendChild(cell);
+      }
+
+      document.getElementById("totalDaysVal").textContent = monthDaysCount;
+      document.getElementById("totalHoursVal").textContent = `${minutesToHHMM(monthTotalMinutes)} ${dict.hrsUnit}`;
+      const totalEarnings = (monthTotalMinutes / 60) * hourlyWage;
+      document.getElementById("totalEarningsVal").textContent = formatCurrency(totalEarnings);
+
+      const tbody = document.getElementById("entriesTableBody");
+      tbody.innerHTML = "";
+
+      if (monthRows.length === 0) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="6" style="text-align:center; color: var(--muted);">${dict.noEntries}</td>`;
+        tbody.appendChild(tr);
+      } else {
+        monthRows.forEach(({ dateKey, entry, netMins }) => {
+          const tr = document.createElement("tr");
+          tr.className = "clickable-row";
+          tr.innerHTML = `
+            <td>${formatDisplayDate(dateKey)}</td>
+            <td>${entry.start}</td>
+            <td>${entry.end}</td>
+            <td>${entry.pause}</td>
+            <td><strong>${minutesToHHMM(netMins)} ${dict.hrsUnit}</strong></td>
+            <td>${escapeHtml(entry.note || "")}</td>
+          `;
+          tr.addEventListener("click", () => openModal(dateKey));
+          tbody.appendChild(tr);
+        });
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[m]);
+    }
+
+    function openModal(dateKey) {
+      selectedDateKey = dateKey;
+      document.getElementById("modalDateTitle").textContent = formatDisplayDate(dateKey);
+
+      const existing = entries[dateKey];
+      document.getElementById("startTimeInput").value = existing ? existing.start : "08:00";
+      document.getElementById("endTimeInput").value = existing ? existing.end : "16:30";
+      document.getElementById("breakTimeInput").value = existing ? existing.pause : "00:00";
+      document.getElementById("noteInput").value = existing ? (existing.note || "") : "";
+
+      document.getElementById("deleteEntryBtn").style.display = existing ? "inline-flex" : "none";
+
+      updateModalPreview();
+      document.getElementById("entryModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("entryModal").classList.remove("open");
+      selectedDateKey = null;
+    }
+
+    function updateModalPreview() {
+      const dict = translations[currentLang];
+      const start = document.getElementById("startTimeInput").value;
+      const end = document.getElementById("endTimeInput").value;
+      const pause = document.getElementById("breakTimeInput").value;
+      const netMins = calculateNetMinutes(start, end, pause);
+      const earn = (netMins / 60) * hourlyWage;
+
+      document.getElementById("modalDailyHours").textContent = `${minutesToHHMM(netMins)} ${dict.hrsUnit}`;
+      document.getElementById("modalDailyEarnings").textContent = formatCurrency(earn);
+    }
+
+    function saveEntry() {
+      if (!selectedDateKey) return;
+      entries[selectedDateKey] = {
+        start: document.getElementById("startTimeInput").value || "08:00",
+        end: document.getElementById("endTimeInput").value || "16:30",
+        pause: document.getElementById("breakTimeInput").value || "00:00",
+        note: document.getElementById("noteInput").value.trim()
+      };
+      localStorage.setItem(STORAGE_KEY_ENTRIES, JSON.stringify(entries));
+      closeModal();
+      renderAll();
+    }
+
+    function deleteEntry() {
+      if (!selectedDateKey) return;
       delete entries[selectedDateKey];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      localStorage.setItem(STORAGE_KEY_ENTRIES, JSON.stringify(entries));
+      closeModal();
+      renderAll();
     }
-    closeModal();
-    renderCalendar();
-  }
 
-  function exportBackup() {
-    const dataStr = JSON.stringify({ wage: wageInput.value, entries }, null, 2);
-    const blob = new Blob([dataStr], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `arbeitszeiten-backup-${new Date().toISOString().slice(0,10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-  
-  renderCalendar();
-</script>
+    function exportBackup() {
+      const backupData = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        hourlyWage: hourlyWage,
+        entries: entries
+      };
+      const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const todayStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `arbeitszeit-backup-${todayStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
 
+    function triggerRestore() {
+      const input = document.getElementById("restoreFileInput");
+      input.value = "";
+      input.click();
+    }
+
+    function importBackup(event) {
+      const dict = translations[currentLang];
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && typeof parsed === "object") {
+            if (parsed.entries && typeof parsed.entries === "object") {
+              entries = parsed.entries;
+              if (typeof parsed.hourlyWage === "number") {
+                hourlyWage = parsed.hourlyWage;
+                hourlyWageInput.value = hourlyWage > 0 ? hourlyWage.toFixed(2) : "";
+                localStorage.setItem(STORAGE_KEY_WAGE, hourlyWage.toString());
+              }
+            } else {
+              entries = parsed;
+            }
+            localStorage.setItem(STORAGE_KEY_ENTRIES, JSON.stringify(entries));
+            renderAll();
+            alert(dict.restoreSuccess);
+          } else {
+            alert(dict.restoreError);
+          }
+        } catch (err) {
+          alert(dict.restoreError);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    setLanguage(currentLang);
+  </script>
 </body>
 </html>
