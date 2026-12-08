@@ -494,9 +494,7 @@
 
   <div class="actions no-print">
     <button class="btn btn-primary" onclick="window.print()">🖨️ Drucken / PDF</button>
-      <button class="btn btn-secondary" onclick="exportBackup()">💾 Backup sichern</button>
-  <button class="btn btn-secondary" onclick="document.getElementById('backupInput').click()">📂 Backup laden</button>
-  <input type="file" id="backupInput" accept=".json" style="display: none;" onchange="backupLaden(event)">
+    <button class="btn btn-secondary" onclick="exportBackup()">💾 Backup sichern</button>
   </div>
   
 
@@ -753,30 +751,6 @@
     a.download = `arbeitszeiten-backup-${new Date().toISOString().slice(0,10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-  }
-
-  // ... hier steht dein bisheriger Code (wie z.B. exportBackup) ...
-
-  function backupLaden(event) {
-    const datei = event.target.files[0];
-    if (!datei) return;
-
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      try {
-        const daten = JSON.parse(e.target.result);
-
-        for (const [schluessel, wert] of Object.entries(daten)) {
-          localStorage.setItem(schluessel, typeof wert === 'string' ? wert : JSON.stringify(wert));
-        }
-
-        alert("Backup erfolgreich geladen!");
-        location.reload();
-      } catch (fehler) {
-        alert("Fehler: Die ausgewählte Datei ist kein gültiges Backup.");
-      }
-    };
-    reader.readAsText(datei);
   }
   
   renderCalendar();
